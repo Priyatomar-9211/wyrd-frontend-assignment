@@ -1,58 +1,77 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All work · Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <div class="brand">Workspace</div>
+            <button type="button" id="menu-button" class="button menu-button" aria-expanded="false"
+                aria-controls="menu">Menu</button>
+        </div>
+        <nav id="menu">
+            <p class="nav-label">Production</p>
+            <a class="nav-link is-active" href="#">All work</a>
+            <a class="nav-link" href="#">Shoots</a>
+            <a class="nav-link" href="#">Post</a>
+            <a class="nav-link" href="#">Deliveries</a>
 
-      <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
+            <p class="nav-label">Clients</p>
+            <div id="client-links"></div>
 
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
-    </nav>
-  </aside>
+            <p class="nav-label">Internal</p>
+            <a class="nav-link" href="#">Admin</a>
+            <a class="nav-link" href="#">Hiring</a>
+        </nav>
+    </aside>
 
-  <main class="main">
-    <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
-    </header>
+    <main class="main">
+        <header class="page-head">
+            <div>
+                <h1>All work</h1>
+                <p class="subtitle" id="subtitle">Loading…</p>
+            </div>
+            <button type="button" id="theme-button" class="button">Change theme</button>
+        </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </main>
+        <section class="cards" id="cards" aria-label="Summary"></section>
 
-  <script type="module" src="app.js"></script>
+        <section class="filters" aria-label="Filters">
+            <input type="search" id="search" placeholder="Search title or ID" aria-label="Search title or ID">
+            <select id="client" aria-label="Client"></select>
+            <select id="owner" aria-label="Owner"></select>
+            <select id="status" aria-label="Status"></select>
+            <select id="sort" aria-label="Sort by">
+                <option value="due">Sort: due date</option>
+                <option value="priority">Sort: priority</option>
+            </select>
+            <button type="button" id="clear" class="button">Clear</button>
+        </section>
+
+        <div id="list" aria-live="polite"></div>
+
+        <footer class="preview">
+            <label for="state">Preview data:</label>
+            <select id="state">
+                <option value="normal">Normal</option>
+                <option value="empty">Empty</option>
+                <option value="overloaded">Overloaded (5x)</option>
+            </select>
+        </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
 </body>
+
 </html>
